@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Visual L&D Architect — AI-видеорегламенты за 7 дней</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Visual L&D Architect — превращаем регламенты и инструкции в короткие AI-видео за 7 дней для HRD, CISO, HSE и IT в компаниях от 500 сотрудников."
+  />
+  <style>
+    :root {
+      --bg-color: #05050a;
+      --bg-alt: #0b0b15;
+      --bg-soft: #11111f;
+      --text-color: #f5f5ff;
+      --muted-color: #b4b4c8;
+      --accent: #4f8cff;
+      --accent-soft: rgba(79, 140, 255, 0.12);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --card-bg: rgba(17, 17, 31, 0.95);
+      --danger: #ff4f6a;
+      --success: #36d49c;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.6);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --max-width: 1120px;
+      --section-pad-y: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #15152a 0, #05050a 52%);
+      color: var(--text-color);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Hero */
+
+    .hero {
+      padding: 32px 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 0 0, rgba(79, 140, 255, 0.12), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(255, 79, 106, 0.12), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: conic-gradient(
+        from 180deg,
+        #4f8cff,
+        #36d49c,
+        #ff4f6a,
+        #4f8cff
+      );
+      padding: 2px;
+      box-shadow: 0 0 22px rgba(79, 140, 255, 0.6);
+    }
+
+    .logo-mark-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      background: radial-gradient(circle at 30% 10%, #ffffff, #101020);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #05050a;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+    }
+
+    .logo-text-main {
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: #f8f8ff;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted-color);
+      letter-spacing: 0.14em;
+    }
+
+    .hero-badge {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at 0 0, rgba(79, 140, 255, 0.18), transparent 60%);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted-color);
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 2fr);
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    .hero-main-title {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.06;
+      margin: 0 0 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-main-title span {
+      background: linear-gradient(120deg, #ffffff, #c5d6ff, #7aa0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--muted-color);
+      max-width: 520px;
+      margin-bottom: 16px;
+    }
+
+    .hero-line {
+      font-size: 14px;
+      color: #d8d8f5;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .hero-line strong {
+      color: #ffffff;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: linear-gradient(135deg, #4f8cff, #3265ff);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(23, 70, 195, 0.7);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 40px rgba(23, 70, 195, 0.8);
+      background: linear-gradient(135deg, #5c96ff, #3158e0);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(23, 70, 195, 0.6);
+    }
+
+    .hero-legal {
+      font-size: 12px;
+      color: var(--muted-color);
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(6, 6, 15, 0.86);
+      backdrop-filter: blur(20px);
+      font-size: 12px;
+      color: var(--muted-color);
+      margin-top: 10px;
+    }
+
+    .hero-tagline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #7cffc0, #0b8e5a);
+      box-shadow:
+        0 0 0 4px rgba(54, 212, 156, 0.4),
+        0 0 15px rgba(54, 212, 156, 0.7);
+    }
+
+    .hero-right {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: radial-gradient(circle at top left, rgba(79, 140, 255, 0.22), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(255, 79, 106, 0.25), transparent 60%),
+        var(--card-bg);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted-color);
+    }
+
+    .hero-right-chip {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(2, 2, 10, 0.8);
+    }
+
+    .hero-chart {
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, rgba(79, 140, 255, 0.28), transparent 60%),
+        rgba(7, 7, 18, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 14px 14px 10px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-chart-title {
+      font-size: 12px;
+      color: #e7e7ff;
+      margin-bottom: 2px;
+    }
+
+    .hero-chart-sub {
+      font-size: 11px;
+      color: var(--muted-color);
+      margin-bottom: 12px;
+    }
+
+    .hero-chart-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 16px;
+      align-items: flex-end;
+    }
+
+    .hero-bars {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      height: 120px;
+    }
+
+    .hero-bar {
+      flex: 1;
+      border-radius: 999px;
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bar-inner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: inherit;
+      background: linear-gradient(to top, #4f8cff, #9ed0ff);
+    }
+
+    .hero-bar-inner--2 {
+      background: linear-gradient(to top, #ff4f6a, #ff9fb0);
+    }
+
+    .hero-bar-inner--3 {
+      background: linear-gradient(to top, #36d49c, #aef4d9);
+    }
+
+    .hero-bar-label {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -18px;
+      font-size: 9px;
+      color: var(--muted-color);
+      white-space: nowrap;
+    }
+
+    .hero-metrics {
+      display: grid;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .hero-metric {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .hero-metric-label {
+      color: var(--muted-color);
+    }
+
+    .hero-metric-value {
+      font-size: 13px;
+      color: #ffffff;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .hero-metric-tag {
+      font-size: 9px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(54, 212, 156, 0.14);
+      color: var(--success);
+    }
+
+    .hero-right-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted-color);
+      margin-top: 4px;
+      gap: 10px;
+    }
+
+    .hero-right-footer span strong {
+      color: #ffffff;
+    }
+
+    /* Sections */
+
+    section {
+      padding: var(--section-pad-y) 0;
+    }
+
+    section + section {
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .section-heading {
+      margin-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 720px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted-color);
+      letter-spacing: 0.18em;
+    }
+
+    .section-title {
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--muted-color);
+      max-width: 540px;
+    }
+
+    /* Cards & grids */
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: linear-gradient(145deg, rgba(25, 25, 45, 0.95), rgba(10, 10, 24, 0.96));
+      padding: 18px 16px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .card-soft {
+      background: radial-gradient(circle at top left, rgba(79, 140, 255, 0.16), transparent 60%),
+        rgba(10, 10, 24, 0.96);
+    }
+
+    .card-title {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted-color);
+      margin-bottom: 5px;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: var(--muted-color);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      color: var(--muted-color);
+      background: rgba(5, 5, 18, 0.9);
+      margin-bottom: 8px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: radial-gradient(circle at 30% 30%, #7cffc0, #0b8e5a);
+    }
+
+    /* "Кому подходит" section */
+
+    .who-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 2.6fr);
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    .who-intro {
+      font-size: 14px;
+      color: var(--muted-color);
+      max-width: 380px;
+    }
+
+    .role-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(79, 140, 255, 0.16), transparent 70%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .role-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* Cases section */
+
+    .case-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .case-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-size: 12px;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.3);
+      color: #ffffff;
+      transition: background 0.12s ease, transform 0.12s ease, border-color 0.12s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+      border-color: #ffffff;
+    }
+
+    .case-grid {
+      display: grid;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .case-row-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted-color);
+      margin-bottom: 3px;
+    }
+
+    .case-row-text {
+      color: #e6e6ff;
+    }
+
+    /* Why section */
+
+    .why-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 2.3fr);
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    .why-text {
+      font-size: 14px;
+      color: var(--muted-color);
+      max-width: 420px;
+    }
+
+    .why-cols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .why-col {
+      border-radius: 13px;
+      border: 1px solid var(--border-color);
+      background: rgba(10, 10, 25, 0.96);
+      padding: 13px 11px 13px;
+      font-size: 12px;
+    }
+
+    .why-col-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .why-col-role {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted-color);
+      margin-bottom: 6px;
+    }
+
+    .why-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .why-list li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 5px;
+      color: var(--muted-color);
+    }
+
+    .why-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-size: 11px;
+    }
+
+    /* Steps section */
+
+    .steps-row {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .step-card {
+      text-align: left;
+    }
+
+    .step-num {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted-color);
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: var(--muted-color);
+    }
+
+    .steps-footer {
+      font-size: 13px;
+      color: var(--muted-color);
+      margin-top: 4px;
+    }
+
+    .steps-footer strong {
+      color: #ffffff;
+    }
+
+    /* Pilot package section */
+
+    .pilot-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.9fr);
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      color: var(--muted-color);
+      background: rgba(5, 5, 16, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-icon {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #4f8cff);
+    }
+
+    .pilot-price {
+      font-size: 26px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .pilot-note {
+      font-size: 12px;
+      color: var(--muted-color);
+      margin-bottom: 12px;
+    }
+
+    .pilot-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted-color);
+    }
+
+    .pilot-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 6px;
+    }
+
+    .pilot-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4f8cff, #36d49c);
+    }
+
+    .pilot-guarantee {
+      font-size: 12px;
+      color: var(--muted-color);
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      padding-top: 10px;
+      margin-top: 6px;
+    }
+
+    /* CTA block */
+
+    .cta-block {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(circle at top left, rgba(79, 140, 255, 0.2), transparent 65%),
+        radial-gradient(circle at bottom right, rgba(54, 212, 156, 0.18), transparent 65%),
+        rgba(8, 8, 22, 0.98);
+      padding: 24px 22px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-soft);
+      flex-wrap: wrap;
+    }
+
+    .cta-text-main {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .cta-text-sub {
+      font-size: 13px;
+      color: var(--muted-color);
+      max-width: 420px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cta-note {
+      font-size: 11px;
+      color: var(--muted-color);
+    }
+
+    /* Download analytics section */
+
+    .download-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      padding: 22px 20px 20px;
+      background: radial-gradient(circle at top left, rgba(79, 140, 255, 0.18), transparent 65%),
+        rgba(8, 8, 22, 0.98);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .download-text {
+      max-width: 460px;
+    }
+
+    .download-title {
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .download-desc {
+      font-size: 13px;
+      color: var(--muted-color);
+      margin-bottom: 6px;
+    }
+
+    .download-meta {
+      font-size: 12px;
+      color: var(--muted-color);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(3, 3, 12, 0.9);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s ease, transform 0.12s ease, border-color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 26px 0 30px;
+      margin-top: 34px;
+      background: linear-gradient(to bottom, rgba(5, 5, 12, 0.9), rgba(1, 1, 4, 1));
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 2.2fr) minmax(0, 1.7fr);
+      gap: 26px;
+      align-items: flex-start;
+      font-size: 13px;
+    }
+
+    .footer-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .footer-desc {
+      font-size: 12px;
+      color: var(--muted-color);
+    }
+
+    .footer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted-color);
+    }
+
+    .footer-list li {
+      margin-bottom: 4px;
+    }
+
+    .footer-contact {
+      font-size: 13px;
+      color: var(--muted-color);
+      margin-bottom: 8px;
+    }
+
+    .footer-bottom {
+      margin-top: 16px;
+      font-size: 11px;
+      color: var(--muted-color);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--muted-color);
+    }
+
+    .footer-legal {
+      font-size: 11px;
+      color: var(--muted-color);
+      text-align: right;
+    }
+
+    .footer-legal strong {
+      color: #ffffff;
+    }
+
+    /* Utility */
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .muted {
+      color: var(--muted-color);
+    }
+
+    .inline-link {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .who-wrapper,
+      .why-layout,
+      .pilot-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3,
+      .grid-steps,
+      .why-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-inner > div:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        padding-top: 22px;
+      }
+
+      .hero-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        margin-top: 6px;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      .grid-4,
+      .grid-3,
+      .grid-steps,
+      .why-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cta-block {
+        align-items: flex-start;
+      }
+
+      .footer-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .btn-primary,
+      .btn-secondary,
+      .btn-outline {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-cta-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-legal {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HERO / HEADER -->
+    <header class="hero" id="top">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-top">
+            <div class="logo">
+              <div class="logo-mark">
+                <div class="logo-mark-inner">VA</div>
+              </div>
+              <div>
+                <div class="logo-text-main">Visual L&amp;D Architect</div>
+                <div class="logo-text-sub">AI-видеорегламенты под ключ</div>
+              </div>
+            </div>
+            <div class="hero-badge">Корпоративное обучение / Безопасность / HSE</div>
+          </div>
+
+          <div class="hero-grid">
+            <div>
+              <h1 class="hero-main-title">
+                Превращаем регламенты и инструкции в короткие
+                <span>AI-видео за 7 дней</span>
+              </h1>
+              <p class="hero-subtitle">
+                Для HRD, CISO и HSE в компаниях от 500+ сотрудников:
+                Производство, стройка, офисы, IT-команды.
+              </p>
+              <p class="hero-line">
+                <strong>Снижение рисков травматизма и фишинга</strong> через визуализацию
+                последствий. Технология AI-production: результат за 7 дней, а не за 2 месяца.
+              </p>
+
+              <div class="hero-cta-row">
+                <a
+                  href="https://t.me/AIVideo_Creator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                >Заказать пилот</a>
+                <div class="hero-legal">
+                  Работаем по договору / Безналичный расчёт
+                </div>
+              </div>
+
+              <div class="hero-tagline">
+                <span class="hero-tagline-dot" aria-hidden="true"></span>
+                <span>Управление поведением сотрудников через видео, а не через PDF</span>
+              </div>
+            </div>
+
+            <aside class="hero-right" aria-label="Иллюстрация эффекта от AI-видео">
+              <div class="hero-right-header">
+                <span>Внедрение AI-видеорегламентов</span>
+                <span class="hero-right-chip">7 дней · Pilot</span>
+              </div>
+
+              <div class="hero-chart">
+                <div class="hero-chart-title">До / после внедрения видеоформата</div>
+                <div class="hero-chart-sub">
+                  Сравнение риска инцидентов при обучении по PDF и через AI-видео.
+                </div>
+                <div class="hero-chart-grid">
+                  <div class="hero-bars" aria-hidden="true">
+                    <div class="hero-bar">
+                      <div class="hero-bar-inner hero-bar-inner--2" style="height: 82%"></div>
+                      <div class="hero-bar-label">PDF / лекции</div>
+                    </div>
+                    <div class="hero-bar">
+                      <div class="hero-bar-inner" style="height: 40%"></div>
+                      <div class="hero-bar-label">Видео без методологии</div>
+                    </div>
+                    <div class="hero-bar">
+                      <div class="hero-bar-inner hero-bar-inner--3" style="height: 16%"></div>
+                      <div class="hero-bar-label">AI-видеорегламенты</div>
+                    </div>
+                  </div>
+                  <div class="hero-metrics">
+                    <div class="hero-metric">
+                      <div class="hero-metric-label">Время адаптации</div>
+                      <div class="hero-metric-value">
+                        −50%
+                        <span class="hero-metric-tag">по проектам HRD</span>
+                      </div>
+                    </div>
+                    <div class="hero-metric">
+                      <div class="hero-metric-label">Клики по фишингу в тестах</div>
+                      <div class="hero-metric-value">
+                        −30–60%
+                        <span class="hero-metric-tag" style="background: rgba(255, 79, 106, 0.2); color: var(--danger);">
+                          за первые 2 месяца
+                        </span>
+                      </div>
+                    </div>
+                    <div class="hero-metric">
+                      <div class="hero-metric-label">Осознанное соблюдение процедур</div>
+                      <div class="hero-metric-value">
+                        +3–4×
+                        <span class="hero-metric-tag">через визуализацию последствий</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-right-footer">
+                <span>Формат: короткие видео 1–3 минуты, фокус на ошибке и действии.</span>
+                <span><strong>MP4</strong> · Готово к загрузке в вашу LMS</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- КОМУ ПОДХОДИТ -->
+      <section id="who">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-eyebrow">Кому подходит формат</div>
+            <h2 class="section-title">AI-видеорегламенты для ключевых ролей</h2>
+            <p class="who-intro">
+              Мы переводим ваши регламенты, инструкции и чек-листы в короткие видео,
+              которые формируют навык, а не галочку о прохождении обучения. Формат
+              создан для компаний, где цена ошибки — инцидент, травма или штраф.
+            </p>
+          </div>
+
+          <div class="who-wrapper">
+            <div>
+              <div class="pill">
+                <span class="pill-dot"></span>
+                Вместо «испорченного телефона» — единый визуальный стандарт поведения.
+              </div>
+              <p class="section-desc">
+                Каждый видеорегламент разрабатывается под конкретный риск и показатель:
+                снижение травматизма, защита от фишинга, соблюдение процедур охраны труда
+                или надёжное внедрение IT‑изменений на производстве.
+              </p>
+            </div>
+            <div class="grid-4">
+              <article class="card role-card">
+                <div class="role-card-title">HRD / L&amp;D</div>
+                <div class="card-text">
+                  Сокращение адаптации на 50%. Новый сотрудник видит реальные сценарии
+                  и единую модель поведения вместо противоречивых объяснений
+                  «на месте» и эффекта «испорченного телефона».
+                </div>
+              </article>
+              <article class="card role-card">
+                <div class="role-card-title">CISO / Информационная безопасность</div>
+                <div class="card-text">
+                  Защита от фишинга и социальных атак. Формирование рефлекса
+                  «Не кликай» через симуляцию реальной атаки, разбор ошибки и
+                  правильного действия в безопасной среде.
+                </div>
+              </article>
+              <article class="card role-card">
+                <div class="role-card-title">HSE / Охрана труда</div>
+                <div class="card-text">
+                  Снижение риска штрафов и инцидентов. Видеоформат выступает визуальным
+                  доказательством: сотрудник видел последствия нарушения инструкции
+                  и алгоритм безопасного поведения.
+                </div>
+              </article>
+              <article class="card role-card">
+                <div class="role-card-title">IT / Производство</div>
+                <div class="card-text">
+                  Снижение рисков травматизма и технологических инцидентов при запуске
+                  нового оборудования, систем и процессов. Формат быстро масштабируется
+                  на тысячи сотрудников и смен.
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- КЕЙСЫ -->
+      <section id="cases">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-eyebrow">Кейсы</div>
+            <h2 class="section-title">Как мы превращаем риски в навыки</h2>
+            <p class="section-desc">
+              Каждый кейс строится вокруг конкретного риска, измеримой задачи и
+              пользовательского сценария. Мы моделируем ошибку, последствия и
+              правильное действие так, чтобы сотрудник запомнил не текст, а
+              поведенческий паттерн.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <!-- Case 1 -->
+            <article class="card card-soft case-card">
+              <div class="case-header">
+                <div>
+                  <div class="case-title">Информационная безопасность</div>
+                  <div class="muted" style="font-size: 12px;">
+                    AI-видео про фишинг и социальную инженерию
+                  </div>
+                </div>
+                <a
+                  href="https://youtube.com/shorts/d2kr3uInovA?si=EnsGpPDH2Tq5YiNt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline"
+                >Смотреть видео</a>
+              </div>
+              <div class="case-grid">
+                <div>
+                  <div class="case-row-label">Задача</div>
+                  <div class="case-row-text">
+                    Снизить долю сотрудников, переходящих по фишинговым ссылкам,
+                    и сформировать устойчивый навык проверки писем и мессенджеров.
+                  </div>
+                </div>
+                <div>
+                  <div class="case-row-label">Проблема</div>
+                  <div class="case-row-text">
+                    Текстовые регламенты игнорируются, рассылки не читаются, а
+                    «формальное» обучение не выдерживает реальной социальной атаки.
+                    Сотрудники не видят связи между правилами и своими действиями.
+                  </div>
+                </div>
+                <div>
+                  <div class="case-row-label">Решение</div>
+                  <div class="case-row-text">
+                    Серия коротких AI-видео с симуляцией атаки: сотрудник открывает
+                    письмо, совершает ошибку, видит последствия и тут же — правильный
+                    алгоритм проверки отправителя, ссылки и вложений.
+                  </div>
+                </div>
+                <div>
+                  <div class="case-row-label">Результат</div>
+                  <div class="case-row-text">
+                    Снижение успешных кликов по тестовым фишинговым письмам, рост
+                    обращений в службу ИБ при сомнениях и повышение вовлечённости
+                    в обучение за счёт визуального формата.
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Case 2 -->
+            <article class="card case-card">
+              <div class="case-header">
+                <div>
+                  <div class="case-title">Ферма / Производство</div>
+                  <div class="muted" style="font-size: 12px;">
+                    Безопасная работа с техникой и оборудованием
+                  </div>
+                </div>
+                <a
+                  href="https://youtube.com/shorts/yuHNtjausNY?si=JfpuzQhzaGXGdRJ_"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline"
+                >Смотреть видео</a>
+              </div>
+              <div class="case-grid">
+                <div>
+                  <div class="case-row-label">Задача</div>
+                  <div class="case-row-text">
+                    Снизить количество бытовых и производственных травм при работе
+                    с животными, линиями, погрузочной и моечной техникой.
+                  </div>
+                </div>
+                <div>
+                  <div class="case-row-label">Проблема</div>
+                  <div class="case-row-text">
+                    Инструктаж «на словах» и подписанные журналы не гарантируют
+                    соблюдение инструкции. Новые сотрудники копируют поведение
+                    коллег и игнорируют шаги по технике безопасности.
+                  </div>
+                </div>
+                <div>
+                  <div class="case-row-label">Решение</div>
+                  <div class="case-row-text">
+                    Серия видеорегламентов с конкретными сценариями: подход к
+                    животным, работа в коридорах, использование СИЗ, безопасный
+                    запуск и остановка оборудования. Визуально показаны ошибки
+                    и их реальные последствия.
+                  </div>
+                </div>
+                <div>
+                  <div class="case-row-label">Результат</div>
+                  <div class="case-row-text">
+                    Снижение количества микротравм и инцидентов, повышение внимания
+                    к СИЗ и процедурам, прозрачная доказательная база прохождения
+                    обучения для инспекторов и аудиторов.
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Case 3 -->
+            <article class="card case-card">
+              <div class="case-header">
+                <div>
+                  <div class="case-title">Строительная площадка</div>
+                  <div class="muted" style="font-size: 12px;">
+                    Работы на высоте и в опасных зонах
+                  </div>
+                </div>
+                <a
+                  href="https://youtube.com/shorts/cTIApPDCTNw?si=dXdOd3CGGRnJxZNx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline"
+                >Смотреть видео</a>
+              </div>
+              <div class="case-grid">
+                <div>
+                  <div class="case-row-label">Задача</div>
+                  <div class="case-row-text">
+                    Показать рабочим реальные последствия нарушений на высоте,
+                    при работе с грузоподъёмной техникой и в зоне движения
+                    спецтранспорта.
+                  </div>
+                </div>
+                <div>
+                  <div class="case-row-label">Проблема</div>
+                  <div class="case-row-text">
+                    Стандартные инструкции не вызывают эмоций и не отпечатываются
+                    в памяти. Часть подрядчиков выходит на объект без реального
+                    понимания рисков, несмотря на подписи в журналах.
+                  </div>
+                </div>
+                <div>
+                  <div class="case-row-label">Решение</div>
+                  <div class="case-row-text">
+                    Видеорегламенты по критическим операциям: работы на высоте,
+                    работа вблизи кромки, стропальные работы, соблюдение зон
+                    ограждения. От первого лица показываем нарушение, развитие
+                    ситуации и правильный алгоритм.
+                  </div>
+                </div>
+                <div>
+                  <div class="case-row-label">Результат</div>
+                  <div class="case-row-text">
+                    Снижение количества нарушений, лучшее понимание требований
+                    охраны труда у подрядчиков, снижение вероятности серьёзных
+                    инцидентов и штрафов со стороны надзорных органов.
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ПОЧЕМУ НЕ РАБОТАЕТ ПРОСТО КРАСИВОЕ ВИДЕО -->
+      <section id="why">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-eyebrow">Методология</div>
+            <h2 class="section-title">Почему просто «красивое видео» не работает?</h2>
+            <p class="why-text">
+              Мы не рисуем мультфильмы ради креатива. Мы проектируем <strong>поведение</strong>:
+              что сотрудник должен сделать, когда сталкивается с риском. Каждый ролик
+              строится по методологии ADDIE и модели
+              <span class="accent">Hook → Error → Action → Check</span> — от анализа
+              регламента до оценки эффективности после внедрения.
+            </p>
+          </div>
+
+          <div class="why-layout">
+            <div>
+              <p class="section-desc">
+                Вместо разового «красивого» ролика вы получаете управляемый учебный
+                продукт: понятные сценарные блоки, привязанные к вашим реальным
+                процедурам, событиям и KPI. Так видео становится частью системы
+                обучения, а не разовой активацией маркетинга.
+              </p>
+            </div>
+
+            <div class="why-cols" aria-label="Этапы процесса по ADDIE">
+              <article class="why-col">
+                <div class="why-col-title">Анализ</div>
+                <div class="why-col-role">(Методолог)</div>
+                <ul class="why-list">
+                  <li>Аудит регламента и связанных документов</li>
+                  <li>Выделение критических рисков и сценариев</li>
+                  <li>Определение целей обучения и метрик изменения поведения</li>
+                </ul>
+              </article>
+              <article class="why-col">
+                <div class="why-col-title">Сценарий</div>
+                <div class="why-col-role">(Сценарист)</div>
+                <ul class="why-list">
+                  <li>Модель Hook → Error → Action → Check</li>
+                  <li>Перевод текста регламента в визуальный и поведенческий язык</li>
+                  <li>Структурирование контента согласно ADDIE</li>
+                </ul>
+              </article>
+              <article class="why-col">
+                <div class="why-col-title">Генерация</div>
+                <div class="why-col-role">(AI Creator + Sora/Veo)</div>
+                <ul class="why-list">
+                  <li>Создание видеоматериала под сценарий</li>
+                  <li>Озвучка, синхронизация и монтаж</li>
+                  <li>Визуализация последствий нарушения и правильного действия</li>
+                </ul>
+              </article>
+              <article class="why-col">
+                <div class="why-col-title">Сборка и внедрение</div>
+                <div class="why-col-role">(Продюсер)</div>
+                <ul class="why-list">
+                  <li>Финальная проверка качества (QA) с методологом</li>
+                  <li>Интеграция в вашу LMS или корпоративные каналы</li>
+                  <li>Чек‑лист для оценки эффективности (Evaluation)</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- КАК ВЫГЛЯДИТ РАБОТА -->
+      <section id="process">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-eyebrow">Процесс</div>
+            <h2 class="section-title">Как выглядит работа с Visual L&amp;D Architect</h2>
+            <p class="section-desc">
+              Вы даёте нам регламент и контекст. Через 7 дней после утверждения
+              сценария вы получаете готовое AI‑видео в формате MP4, которое можно
+              сразу запускать в обучении.
+            </p>
+          </div>
+
+          <div class="steps-row">
+            <div class="grid-steps">
+              <article class="card step-card">
+                <div class="step-num">01 · Аудит регламента</div>
+                <div class="step-title">Выделяем ключевые риски и поведения</div>
+                <div class="step-text">
+                  Изучаем регламент, смежные процедуры и реальные кейсы. Отбираем
+                  критические ошибки и ситуации, где цена сбоя максимальна.
+                </div>
+              </article>
+              <article class="card step-card">
+                <div class="step-num">02 · Сценарный дизайн</div>
+                <div class="step-title">Проектируем сценарии по модели Hook → Error</div>
+                <div class="step-text">
+                  Создаём сценарий от лица сотрудника: триггер, ошибка, последствия
+                  и правильное действие. Согласуем текст и визуальные допущения с вами.
+                </div>
+              </article>
+              <article class="card step-card">
+                <div class="step-num">03 · AI‑Production</div>
+                <div class="step-title">Генерация и монтаж видео</div>
+                <div class="step-text">
+                  Генерируем визуал, озвучку и монтаж с помощью AI‑инструментов и
+                  ручной доработки. Финальный ролик проходит проверку методолога.
+                </div>
+              </article>
+              <article class="card step-card">
+                <div class="step-num">04 · Сдача и внедрение</div>
+                <div class="step-title">Готовый MP4 + рекомендации</div>
+                <div class="step-text">
+                  Передаём файл, рекомендации по внедрению в LMS и чек‑лист для
+                  оценки изменений в поведении сотрудников.
+                </div>
+              </article>
+            </div>
+            <div class="steps-footer">
+              <strong>Срок выполнения:</strong> 7 дней с момента утверждения сценария.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ПАКЕТ PILOT -->
+      <section id="pilot">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-eyebrow">Pilot</div>
+            <h2 class="section-title">Пакет PILOT: тест‑драйв вашего обучения</h2>
+            <p class="section-desc">
+              Стартовый пакет, чтобы вы увидели, как ваш реальный регламент
+              превращается в работающий видеопродукт — без долгих согласований
+              и крупных бюджетов.
+            </p>
+          </div>
+
+          <div class="pilot-layout">
+            <div>
+              <div class="tag-row">
+                <div class="tag">
+                  <span class="tag-icon"></span>
+                  AI‑видео
+                </div>
+                <div class="tag">
+                  <span class="tag-icon"></span>
+                  Визуализация последствий
+                </div>
+                <div class="tag">
+                  <span class="tag-icon"></span>
+                  Акцент на рисках
+                </div>
+                <div class="tag">
+                  <span class="tag-icon"></span>
+                  Масштабирование на 1000+ сотрудников
+                </div>
+              </div>
+
+              <div class="pilot-price">9&nbsp;900&nbsp;₽</div>
+              <div class="pilot-note muted">
+                Фиксированная стоимость тестового проекта для одного регламента.
+              </div>
+
+              <ul class="pilot-list">
+                <li>Анализ вашего регламента и выделение ключевых рисков</li>
+                <li>Разработка сценария по модели Hook → Error → Action → Check</li>
+                <li>Генерация и сборка AI‑видео под вашу среду и процессы</li>
+                <li>Озвучка и финальный монтаж под корпоративный тон</li>
+                <li>Готовый файл в формате MP4 для загрузки в LMS или отправки сотрудникам</li>
+              </ul>
+
+              <div class="pilot-guarantee">
+                <strong>Гарантия качества:</strong> если видео технически не соответствует
+                вашему регламенту (процедуры, шаги, формулировки) — мы переделаем ролик
+                бесплатно до полного совпадения с документом.
+              </div>
+            </div>
+
+            <div class="card card-soft">
+              <div class="card-label">Как оформить PILOT</div>
+              <div class="card-title">Отправьте регламент — мы вернём видео</div>
+              <div class="card-text" style="margin-bottom: 14px;">
+                1) Вы присылаете нам регламент или инструкцию (PDF, DOCX).<br />
+                2) Методолог выделяет ключевые риски и формирует сценарий.<br />
+                3) Вы утверждаете сценарий — после этого запускается AI‑production.<br />
+                4) Через 7 дней вы получаете готовый MP4 и рекомендации по внедрению.
+              </div>
+              <a
+                href="https://t.me/AIVideo_Creator"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+              >Запустить PILOT в Telegram</a>
+              <div class="muted" style="font-size: 11px; margin-top: 8px;">
+                Telegram: @AIVideo_Creator · Быстрый созвон, чтобы подобрать сценарий
+                под ваш кейс (ИБ, HSE, производство, офис).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA БЛОК -->
+      <section id="cta">
+        <div class="container">
+          <div class="cta-block">
+            <div>
+              <div class="cta-text-main">
+                Хотите увидеть, как ваш регламент станет видео?
+              </div>
+              <div class="cta-text-sub">
+                Отправьте нам один регламент, и через 7 дней вы получите
+                короткое AI‑видео в формате MP4, готовое к загрузке в вашу LMS
+                и рассылке сотрудникам.
+              </div>
+            </div>
+            <div class="cta-actions">
+              <a
+                href="https://t.me/AIVideo_Creator"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+              >Заказать пилот</a>
+              <div class="cta-note">
+                Telegram: @AIVideo_Creator · Ответим на вопросы и подберём сценарий
+                под ваш риск‑профиль.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СКАЧАТЬ АНАЛИТИКУ РИСКОВ -->
+      <section id="analytics">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-eyebrow">Аналитика</div>
+            <h2 class="section-title">Скачать аналитику рисков корпоративного обучения</h2>
+          </div>
+
+          <div class="download-card">
+            <div class="download-text">
+              <div class="download-title">
+                PDF: «14 болей корпоративного обучения, которые не лечат лекции и PDF»
+              </div>
+              <div class="download-desc">
+                Краткий разбор системных рисков: почему сотрудники не читают инструкции,
+                что происходит с поведением после формального обучения и как визуальный
+                формат помогает снизить инциденты, травмы и кибер‑риски.
+              </div>
+              <div class="download-meta">
+                Формат: PDF · 10–15 минут чтения · фокус на HRD, CISO, HSE и владельцах процессов.
+              </div>
+            </div>
+            <div>
+              <a
+                href="https://t.me/LND_lid_bot"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >Скачать PDF в Telegram</a>
+              <div class="muted" style="font-size: 11px; margin-top: 8px;">
+                Через бот вы также сможете задать вопросы по внедрению видеоформата
+                в ваши текущие регламенты и LMS.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-title">Visual L&amp;D Architect</div>
+            <div class="footer-desc">
+              Студия AI‑видеорегламентов для корпоративного обучения и безопасности.
+              Помогаем HRD, CISO и HSE снижать риски через визуализацию последствий
+              и управляемое поведение сотрудников.
+            </div>
+          </div>
+          <div>
+            <div class="footer-title">Ключевые направления</div>
+            <ul class="footer-list">
+              <li>Информационная безопасность и защита от фишинга</li>
+              <li>Охрана труда и HSE на производстве и стройке</li>
+              <li>Производство, склад, логистика и подрядчики</li>
+              <li>Масштабирование обучения на 1000+ сотрудников</li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-title">Контакты</div>
+            <div class="footer-contact">
+              Telegram:
+              <a
+                href="https://t.me/AIVideo_Creator"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-link"
+              >@AIVideo_Creator</a>
+            </div>
+            <a
+              href="https://t.me/AIVideo_Creator"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >Начать проект в Telegram</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-note">
+            Работаем по договору · Безналичный расчёт · Гарантия качества исполнения регламента.
+          </div>
+          <div class="footer-legal">
+            © <span id="year"></span> Visual L&amp;D Architect. Все права защищены.
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var yearSpan = document.getElementById("year");
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+    })();
+  </script>
+</body>
+</html>
